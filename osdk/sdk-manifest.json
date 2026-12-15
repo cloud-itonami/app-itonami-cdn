@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cdn-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCdn",
+  "ontologySha256": "6d7bf2328b4a290aaca2d6369e76d4562c155d201a32331c95af47446a849b55",
+  "ontologyMetadataSha256": "73dff5e762178de255b75b161f73ae18e8f603f50978c4846acb37cf25daab39",
+  "sdkTreeSha256": "5c9aff350d07f140208c8bd2e112e5c9914461f1c53141466dc30e577dc4f36e",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d1f69cf87b66ef5102ff8355b7d9edb2d95ad8818345ca42411caa501782e177"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e20b9530b2cd51964187c59b2bb3c1182870ecdb50f19e4c7c25d424e7d1b9a7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "bc9c70c9d8f63ee62d6f2280de459d80f2ae956f2302fc901544ac8e171fd10e"
+    },
+    {
+      "path": "sdk/ontology/actions/applyMigrationPlan.ts",
+      "sha256": "f8aabfbca98779eaf327daecbfbd482d08016a4663ce658cce1d8965cc25d000"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateEdgeNode.ts",
+      "sha256": "dd2b597cdacf89504ab5e9a142fc80b348eb0961d5016baa5759d0ed4a581182"
+    },
+    {
+      "path": "sdk/ontology/actions/deploySpinModule.ts",
+      "sha256": "853f851499f9c75354fe0c08de081450e4b43f533583b78c37a19ce50f753a37"
+    },
+    {
+      "path": "sdk/ontology/actions/provisionEdgeNode.ts",
+      "sha256": "a8621d24e0d8e9f7133d6877a220515a8316cd2fd8eb1d75c1df851f927b7363"
+    },
+    {
+      "path": "sdk/ontology/actions/validateKotodamaArtifact.ts",
+      "sha256": "1c79d8ac6cece83e63171b2f7847f05300944ace4d3613ec092b56d4da90c6a6"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f346f1b0d0f7587c57831d2f80dbf0433771720dec89725f35c918a43f2c40e7"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5648997f441597d39f6a6d5db4ed2420b2d7309f0b9cbe67ad244874610515b2"
+    },
+    {
+      "path": "sdk/ontology/objects/EdgeDeliveryNode.ts",
+      "sha256": "18e6c8346457184ea6a5170061b9aa9e0f82d3614d1922e5b8bf6531e173d767"
+    },
+    {
+      "path": "sdk/ontology/objects/KotodamaArtifact.ts",
+      "sha256": "a92c5cc47e176f00a9ad7056f04e577c995830503604785c3cf6d4baafb8246e"
+    },
+    {
+      "path": "sdk/ontology/objects/MigrationPlan.ts",
+      "sha256": "6e81a131bfa133e50fe0814c16888eaf90cb2610a136b70af99d8d5952d7b1d2"
+    },
+    {
+      "path": "sdk/ontology/objects/SpinModule.ts",
+      "sha256": "31da46067e9790587380933d3fb69372ccbd404a81ad23d1f1b244d5e542db2d"
+    },
+    {
+      "path": "sdk/ontology/objects/WasiHostBinding.ts",
+      "sha256": "5060a5f4247803b328bc7d68400e588fe968c5059c666296e2dc6d8ed7743a19"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
