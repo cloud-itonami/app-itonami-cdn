@@ -18,19 +18,22 @@ import type {
 export namespace WasiHostBinding {
   export type PropertyKeys =
     | 'bindingCategory'
-    | 'bindingFunction'
+    | 'bindingName'
+    | 'boundAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
-    | 'isStub'
+    | 'isEnabled'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentModule: $SingleLinkAccessor<SpinModule>;
+    readonly boundModule: $SingleLinkAccessor<SpinModule>;
   }
 
   export interface Props {
@@ -43,9 +46,21 @@ export namespace WasiHostBinding {
     /**
      *   property status: active
      *
-     *   display name: 'BindingFunction'
+     *   display name: 'BindingName'
      */
-    readonly bindingFunction: $PropType['string'] | undefined;
+    readonly bindingName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BoundAt'
+     */
+    readonly boundAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +88,27 @@ export namespace WasiHostBinding {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsStub'
+     *   display name: 'IsEnabled'
      */
-    readonly isStub: $PropType['boolean'] | undefined;
+    readonly isEnabled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface WasiHostBinding extends $ObjectTypeDefinition {
     strictProps: WasiHostBinding.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WasiHostBinding';
-    description: 'A WASI (WebAssembly System Interface) host function binding generated for a Spin module.';
+    description: 'A WASI host capability binding that defines the runtime environment available to a Spin module.';
     displayName: 'WASI Host Binding';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface WasiHostBinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentModule: $ObjectMetadata.Link<SpinModule, false>;
+      boundModule: $ObjectMetadata.Link<SpinModule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,9 +181,21 @@ export interface WasiHostBinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BindingFunction'
+       *   display name: 'BindingName'
        */
-      bindingFunction: $PropertyDef<'string', 'nullable', 'single'>;
+      bindingName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BoundAt'
+       */
+      boundAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +223,27 @@ export interface WasiHostBinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsStub'
+       *   display name: 'IsEnabled'
        */
-      isStub: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

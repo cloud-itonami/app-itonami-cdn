@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace applyMigrationPlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    appliedAt: {
-      displayName: 'AppliedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,6 +35,12 @@ export namespace applyMigrationPlan {
       nullable: false;
       type: 'string';
     };
+    estimatedDurationMinutes: {
+      displayName: 'EstimatedDurationMinutes';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,14 +53,38 @@ export namespace applyMigrationPlan {
       nullable: false;
       type: 'string';
     };
-    isApplied: {
-      displayName: 'IsApplied';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    planName: {
+      displayName: 'PlanName';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
-    migrationName: {
-      displayName: 'MigrationName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceRegion: {
+      displayName: 'SourceRegion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    targetRegion: {
+      displayName: 'TargetRegion';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,19 +101,13 @@ export namespace applyMigrationPlan {
       nullable: false;
       type: 'string';
     };
-    waveNumber: {
-      displayName: 'WaveNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
   /**
-   * Execute an EDN-based migration plan and mark it as applied.
+   * Executes the migration plan to transfer edge node configurations and modules between regions.
    */
   export interface Params {
-    readonly appliedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -91,25 +115,33 @@ export namespace applyMigrationPlan {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly estimatedDurationMinutes?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApplied: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly migrationName: ActionParam.PrimitiveType<'string'>;
+    readonly planName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceRegion: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly targetRegion: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly waveNumber: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute an EDN-based migration plan and mark it as applied.
+     * Executes the migration plan to transfer edge node configurations and modules between regions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: applyMigrationPlan.Params,
@@ -124,28 +156,32 @@ export namespace applyMigrationPlan {
 }
 
 /**
- * Execute an EDN-based migration plan and mark it as applied.
+ * Executes the migration plan to transfer edge node configurations and modules between regions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [appliedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"integer">} [estimatedDurationMinutes]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isApplied
- * @param {ActionParam.PrimitiveType<"string">} migrationName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} planName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceRegion
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
+ * @param {ActionParam.PrimitiveType<"string">} targetRegion
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} waveNumber
  */
 export interface applyMigrationPlan extends ActionDefinition<applyMigrationPlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'applyMigrationPlan';
-    description: 'Execute an EDN-based migration plan and mark it as applied.';
+    description: 'Executes the migration plan to transfer edge node configurations and modules between regions.';
     displayName: 'Apply Migration Plan';
     modifiedEntities: {
       MigrationPlan: {

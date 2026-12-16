@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { SpinModule } from './SpinModule.js';
 import type { MigrationPlan } from './MigrationPlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,29 +18,39 @@ import type {
 
 export namespace KotodamaArtifact {
   export type PropertyKeys =
-    | 'artifactPath'
+    | 'artifactDigest'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValid'
-    | 'lastValidatedAt'
-    | 'schemaVersion'
+    | 'isValidated'
+    | 'kotodamaVersion'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
+    | 'validatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingMigrations: MigrationPlan.ObjectSet;
+    readonly governedPlans: MigrationPlan.ObjectSet;
+    readonly validatedModules: SpinModule.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactPath'
+     *   display name: 'ArtifactDigest'
      */
-    readonly artifactPath: $PropType['string'] | undefined;
+    readonly artifactDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,27 +84,39 @@ export namespace KotodamaArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'IsValidated'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly isValidated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastValidatedAt'
+     *   display name: 'KotodamaVersion'
      */
-    readonly lastValidatedAt: $PropType['timestamp'] | undefined;
+    readonly kotodamaVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SchemaVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly schemaVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidatedAt'
+     */
+    readonly validatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface KotodamaArtifact extends $ObjectTypeDefinition {
     strictProps: KotodamaArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotodamaArtifact';
-    description: 'A Kotodama S-form governed artifact (JSON-LD) used for ontology and metadata management.';
+    description: 'A Kotoba S-form specification artifact used for ontology governance and validation binding.';
     displayName: 'Kotodama Artifact';
     icon: {
       type: 'blueprint';
@@ -139,13 +162,14 @@ export interface KotodamaArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingMigrations: $ObjectMetadata.Link<MigrationPlan, true>;
+      governedPlans: $ObjectMetadata.Link<MigrationPlan, true>;
+      validatedModules: $ObjectMetadata.Link<SpinModule, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +178,15 @@ export interface KotodamaArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactPath'
+       *   display name: 'ArtifactDigest'
        */
-      artifactPath: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,27 +220,39 @@ export interface KotodamaArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'IsValidated'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastValidatedAt'
+       *   display name: 'KotodamaVersion'
        */
-      lastValidatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      kotodamaVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SchemaVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      schemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidatedAt'
+       */
+      validatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
