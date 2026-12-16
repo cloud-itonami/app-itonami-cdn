@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SpinModule } from './SpinModule.js';
+import type { MigrationPlan } from './MigrationPlan.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +20,41 @@ import type {
 
 export namespace EdgeDeliveryNode {
   export type PropertyKeys =
-    | 'capacityGbps'
+    | 'activeModuleCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'nodeRegion'
+    | 'nodeHostname'
+    | 'ontologyVerificationState'
     | 'provisionedAt'
+    | 'regionCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly servedModules: SpinModule.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly hostedModules: SpinModule.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly targetingPlan: $SingleLinkAccessor<MigrationPlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityGbps'
+     *   display name: 'ActiveModuleCount'
      */
-    readonly capacityGbps: $PropType['double'] | undefined;
+    readonly activeModuleCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +88,33 @@ export namespace EdgeDeliveryNode {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'NodeHostname'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly nodeHostname: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeRegion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nodeRegion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProvisionedAt'
      */
     readonly provisionedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegionCode'
+     */
+    readonly regionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +157,7 @@ export interface EdgeDeliveryNode extends $ObjectTypeDefinition {
     strictProps: EdgeDeliveryNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EdgeDeliveryNode';
-    description: 'A CDN edge node responsible for serving WASM modules to end users.';
+    description: 'A CDN edge node responsible for serving cached content and executing WASM modules at the network periphery.';
     displayName: 'Edge Delivery Node';
     icon: {
       type: 'blueprint';
@@ -139,13 +166,16 @@ export interface EdgeDeliveryNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      servedModules: $ObjectMetadata.Link<SpinModule, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      hostedModules: $ObjectMetadata.Link<SpinModule, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      targetingPlan: $ObjectMetadata.Link<MigrationPlan, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +184,15 @@ export interface EdgeDeliveryNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityGbps'
+       *   display name: 'ActiveModuleCount'
        */
-      capacityGbps: $PropertyDef<'double', 'nullable', 'single'>;
+      activeModuleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +226,33 @@ export interface EdgeDeliveryNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'NodeHostname'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      nodeHostname: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeRegion'
+       *   display name: 'OntologyVerificationState'
        */
-      nodeRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProvisionedAt'
        */
       provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegionCode'
+       */
+      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

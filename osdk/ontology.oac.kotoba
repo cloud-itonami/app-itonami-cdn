@@ -2,102 +2,126 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.itonamicdnwasm.ontology
+(ontology cloud.itonami.itonamicdnedge.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-cdn")
-  (:iri-base "https://itonami.cloud/ns/itonami-cdn-wasm#")
+  (:iri-base "https://itonami.cloud/ns/itonami-cdn-edge#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :itonami-cdn-wasm/SpinModule
+  (class :itonami-cdn-edge/EdgeDeliveryNode
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-cdn-wasm/DomainGovernedArtifact])
-    (:primary-key :itonami-cdn-wasm/entityId)
-    (:required [:itonami-cdn-wasm/entityId :itonami-cdn-wasm/moduleName :itonami-cdn-wasm/wasmBinarySizeBytes :itonami-cdn-wasm/spinVersion :itonami-cdn-wasm/isDeployed :itonami-cdn-wasm/lastDeployedAt])
-    (:invariant "A SpinModule must have at least one KotodamaArtifact link and all its WasiHostBinding entries must have isStub=false before deployment.")
-    (:meaning "Ensures that every Spin WASM module deployed to the CDN is governed by a valid Kotodama artifact and has all required WASI host bindings res"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-cdn-edge/entityId)
+    (:required [:itonami-cdn-edge/entityId :itonami-cdn-edge/nodeHostname :itonami-cdn-edge/regionCode :itonami-cdn-edge/provisionedAt :itonami-cdn-edge/activeModuleCount])
+    (:invariant "An EdgeDeliveryNode must have egressPermitted set according to Green-Cross ADR-2608130100 before any SpinModule deployment.")
+    (:meaning "governance"))
 
-  (class :itonami-cdn-wasm/WasiHostBinding
+  (class :itonami-cdn-edge/SpinModule
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-cdn-wasm/DomainGovernedArtifact])
-    (:primary-key :itonami-cdn-wasm/entityId)
-    (:required [:itonami-cdn-wasm/entityId :itonami-cdn-wasm/bindingCategory :itonami-cdn-wasm/bindingFunction :itonami-cdn-wasm/isStub :itonami-cdn-wasm/generatedAt])
-    (:invariant "The sum of wasmBinarySizeBytes across all servedModules on an EdgeDeliveryNode must not exceed 80% of the node's provisioned storage allocat")
-    (:meaning "Guarantees that edge delivery nodes maintain sufficient capacity to serve all assigned Spin modules."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-cdn-edge/entityId)
+    (:required [:itonami-cdn-edge/entityId :itonami-cdn-edge/moduleName :itonami-cdn-edge/wasmDigest :itonami-cdn-edge/spinVersion :itonami-cdn-edge/deployedAt])
+    (:invariant "A SpinModule's wasmDigest must match the KotodamaArtifact's artifactDigest before VALIDATE_AND_EXECUTE mode is permitted.")
+    (:meaning "validation"))
 
-  (class :itonami-cdn-wasm/EdgeDeliveryNode
+  (class :itonami-cdn-edge/KotodamaArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-cdn-wasm/DomainGovernedArtifact])
-    (:primary-key :itonami-cdn-wasm/entityId)
-    (:required [:itonami-cdn-wasm/entityId :itonami-cdn-wasm/nodeRegion :itonami-cdn-wasm/capacityGbps :itonami-cdn-wasm/isActive :itonami-cdn-wasm/provisionedAt])
-    (:invariant "MigrationPlans within the same waveNumber must be applied in ascending entityId order, and no two plans in the same wave may affect the same")
-    (:meaning "Enforces sequential application of migration plans within a wave to maintain ontology consistency."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-cdn-edge/entityId)
+    (:required [:itonami-cdn-edge/entityId :itonami-cdn-edge/artifactDigest :itonami-cdn-edge/kotodamaVersion :itonami-cdn-edge/validatedAt :itonami-cdn-edge/isValidated])
+    (:invariant "A MigrationPlan cannot be applied unless its governing KotodamaArtifact has isValidated set to true.")
+    (:meaning "admission"))
 
-  (class :itonami-cdn-wasm/KotodamaArtifact
+  (class :itonami-cdn-edge/WasiHostBinding
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-cdn-wasm/DomainGovernedArtifact])
-    (:primary-key :itonami-cdn-wasm/entityId)
-    (:required [:itonami-cdn-wasm/entityId :itonami-cdn-wasm/artifactPath :itonami-cdn-wasm/schemaVersion :itonami-cdn-wasm/isValid :itonami-cdn-wasm/lastValidatedAt])
-    (:invariant "A KotodamaArtifact with isValid=false must not be referenced by any active MigrationPlan or SpinModule deployment.")
-    (:meaning "Validates that Kotodama artifacts conform to the S-form specification for the current wave."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-cdn-edge/entityId)
+    (:required [:itonami-cdn-edge/entityId :itonami-cdn-edge/bindingCategory :itonami-cdn-edge/bindingName :itonami-cdn-edge/isEnabled :itonami-cdn-edge/boundAt])
+    (:invariant "A SpinModule may only reference WasiHostBinding entries where isEnabled is true at deployment time.")
+    (:meaning "runtime"))
 
-  (class :itonami-cdn-wasm/MigrationPlan
+  (class :itonami-cdn-edge/MigrationPlan
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-cdn-wasm/DomainGovernedArtifact])
-    (:primary-key :itonami-cdn-wasm/entityId)
-    (:required [:itonami-cdn-wasm/entityId :itonami-cdn-wasm/migrationName :itonami-cdn-wasm/waveNumber :itonami-cdn-wasm/isApplied :itonami-cdn-wasm/appliedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-cdn-edge/entityId)
+    (:required [:itonami-cdn-edge/entityId :itonami-cdn-edge/planName :itonami-cdn-edge/sourceRegion :itonami-cdn-edge/targetRegion :itonami-cdn-edge/estimatedDurationMinutes :itonami-cdn-edge/startedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An EDN-based migration plan for evolving the CDN ontology and data schema."))
+    (:meaning "A structured plan for migrating edge node configurations and Spin module deployments across infrastructure."))
 
-  (relation :itonami-cdn-wasm/moduleHasWasiBinding
-    (:from :itonami-cdn-wasm/SpinModule)
-    (:to :itonami-cdn-wasm/WasiHostBinding)
-    (:foreign-key :itonami-cdn-wasm/entityId))
+  (relation :itonami-cdn-edge/nodeHostsModule
+    (:from :itonami-cdn-edge/EdgeDeliveryNode)
+    (:to :itonami-cdn-edge/SpinModule)
+    (:foreign-key :itonami-cdn-edge/entityId))
 
-  (relation :itonami-cdn-wasm/nodeServesModule
-    (:from :itonami-cdn-wasm/EdgeDeliveryNode)
-    (:to :itonami-cdn-wasm/SpinModule)
-    (:foreign-key :itonami-cdn-wasm/entityId))
+  (relation :itonami-cdn-edge/moduleBindsWasi
+    (:from :itonami-cdn-edge/SpinModule)
+    (:to :itonami-cdn-edge/WasiHostBinding)
+    (:foreign-key :itonami-cdn-edge/entityId))
 
-  (relation :itonami-cdn-wasm/artifactGovernedByMigration
-    (:from :itonami-cdn-wasm/KotodamaArtifact)
-    (:to :itonami-cdn-wasm/MigrationPlan)
-    (:foreign-key :itonami-cdn-wasm/entityId))
+  (relation :itonami-cdn-edge/artifactValidatesModule
+    (:from :itonami-cdn-edge/KotodamaArtifact)
+    (:to :itonami-cdn-edge/SpinModule)
+    (:foreign-key :itonami-cdn-edge/entityId))
 
-  (relation :itonami-cdn-wasm/migrationAffectsModule
-    (:from :itonami-cdn-wasm/MigrationPlan)
-    (:to :itonami-cdn-wasm/SpinModule)
-    (:foreign-key :itonami-cdn-wasm/entityId))
+  (relation :itonami-cdn-edge/planTargetsNode
+    (:from :itonami-cdn-edge/MigrationPlan)
+    (:to :itonami-cdn-edge/EdgeDeliveryNode)
+    (:foreign-key :itonami-cdn-edge/entityId))
 
-  (action :itonami-cdn-wasm/deploy-spin-module
-    (:target :itonami-cdn-wasm/SpinModule)
+  (relation :itonami-cdn-edge/artifactGovernsPlan
+    (:from :itonami-cdn-edge/KotodamaArtifact)
+    (:to :itonami-cdn-edge/MigrationPlan)
+    (:foreign-key :itonami-cdn-edge/entityId))
+
+  (cross-relation :itonami-cdn-edge/itonamiCdnEdgeToRepositoryAnchor
+    (:from :itonami-cdn-edge/EdgeDeliveryNode)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-cdn-edge/repositoryAnchorId))
+
+  (cross-relation :itonami-cdn-edge/itonamiCdnEdgeToCanonicalParent
+    (:from :itonami-cdn-edge/EdgeDeliveryNode)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-cdn-edge/canonicalTargetId))
+
+  (action :itonami-cdn-edge/provision-edge-node
+    (:target :itonami-cdn-edge/EdgeDeliveryNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Deploy a compiled Spin WASM module to the CDN edge runtime and mark it as deployed."))
+    (:meaning "Provisions a new CDN edge delivery node in the specified region with egress posture configuration."))
 
-  (action :itonami-cdn-wasm/provision-edge-node
-    (:target :itonami-cdn-wasm/EdgeDeliveryNode)
+  (action :itonami-cdn-edge/deploy-spin-module
+    (:target :itonami-cdn-edge/SpinModule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Provision a new CDN edge delivery node in a specified region."))
+    (:meaning "Deploys a compiled WASM Spin module to the target edge delivery node with execution mode binding."))
 
-  (action :itonami-cdn-wasm/validate-kotodama-artifact
-    (:target :itonami-cdn-wasm/KotodamaArtifact)
+  (action :itonami-cdn-edge/validate-kotodama-artifact
+    (:target :itonami-cdn-edge/KotodamaArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run schema validation against the Kotodama S-form specification and update validity status."))
+    (:meaning "Runs Kotoba S-form validation against the artifact to bind VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE."))
 
-  (action :itonami-cdn-wasm/apply-migration-plan
-    (:target :itonami-cdn-wasm/MigrationPlan)
+  (action :itonami-cdn-edge/deactivate-edge-node
+    (:target :itonami-cdn-edge/EdgeDeliveryNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Execute an EDN-based migration plan and mark it as applied."))
+    (:meaning "Deactivates an edge delivery node, draining active Spin modules and revoking egress permissions."))
 
-  (action :itonami-cdn-wasm/deactivate-edge-node
-    (:target :itonami-cdn-wasm/EdgeDeliveryNode)
+  (action :itonami-cdn-edge/apply-migration-plan
+    (:target :itonami-cdn-edge/MigrationPlan)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Take an edge delivery node out of active service for maintenance or decommissioning."))
+    (:meaning "Executes the migration plan to transfer edge node configurations and modules between regions."))
 
 )

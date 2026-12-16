@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { EdgeDeliveryNode } from './EdgeDeliveryNode.js';
 import type { KotodamaArtifact } from './KotodamaArtifact.js';
-import type { SpinModule } from './SpinModule.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +18,34 @@ import type {
 
 export namespace MigrationPlan {
   export type PropertyKeys =
-    | 'appliedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'estimatedDurationMinutes'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApplied'
-    | 'migrationName'
+    | 'ontologyVerificationState'
+    | 'planName'
+    | 'repositoryAnchorId'
+    | 'sourceRegion'
+    | 'startedAt'
+    | 'targetRegion'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'waveNumber';
+    | 'validationDigest';
 
   export interface Links {
-    readonly affectedModules: SpinModule.ObjectSet;
-    readonly governedArtifact: $SingleLinkAccessor<KotodamaArtifact>;
+    readonly governingArtifact: $SingleLinkAccessor<KotodamaArtifact>;
+    readonly targetNodes: EdgeDeliveryNode.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppliedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly appliedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,6 +67,12 @@ export namespace MigrationPlan {
     /**
      *   property status: active
      *
+     *   display name: 'EstimatedDurationMinutes'
+     */
+    readonly estimatedDurationMinutes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,15 +85,39 @@ export namespace MigrationPlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsApplied'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApplied: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MigrationName'
+     *   display name: 'PlanName'
      */
-    readonly migrationName: $PropType['string'] | undefined;
+    readonly planName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceRegion'
+     */
+    readonly sourceRegion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetRegion'
+     */
+    readonly targetRegion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,12 +130,6 @@ export namespace MigrationPlan {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WaveNumber'
-     */
-    readonly waveNumber: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +160,7 @@ export interface MigrationPlan extends $ObjectTypeDefinition {
     strictProps: MigrationPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MigrationPlan';
-    description: 'An EDN-based migration plan for evolving the CDN ontology and data schema.';
+    description: 'A structured plan for migrating edge node configurations and Spin module deployments across infrastructure.';
     displayName: 'Migration Plan';
     icon: {
       type: 'blueprint';
@@ -141,14 +169,14 @@ export interface MigrationPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedModules: $ObjectMetadata.Link<SpinModule, true>;
-      governedArtifact: $ObjectMetadata.Link<KotodamaArtifact, false>;
+      governingArtifact: $ObjectMetadata.Link<KotodamaArtifact, false>;
+      targetNodes: $ObjectMetadata.Link<EdgeDeliveryNode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +185,9 @@ export interface MigrationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AppliedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      appliedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,6 +209,12 @@ export interface MigrationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EstimatedDurationMinutes'
+       */
+      estimatedDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,15 +227,39 @@ export interface MigrationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApplied'
+       *   display name: 'OntologyVerificationState'
        */
-      isApplied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MigrationName'
+       *   display name: 'PlanName'
        */
-      migrationName: $PropertyDef<'string', 'nullable', 'single'>;
+      planName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceRegion'
+       */
+      sourceRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetRegion'
+       */
+      targetRegion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,12 +272,6 @@ export interface MigrationPlan extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WaveNumber'
-       */
-      waveNumber: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.MigrationPlan';
     status: 'ACTIVE';

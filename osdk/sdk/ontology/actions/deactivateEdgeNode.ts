@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateEdgeNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capacityGbps: {
-      displayName: 'CapacityGbps';
+    activeModuleCount: {
+      displayName: 'ActiveModuleCount';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,23 +53,35 @@ export namespace deactivateEdgeNode {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    nodeHostname: {
+      displayName: 'NodeHostname';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
-    nodeRegion: {
-      displayName: 'NodeRegion';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     provisionedAt: {
       displayName: 'ProvisionedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    regionCode: {
+      displayName: 'RegionCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,12 @@ export namespace deactivateEdgeNode {
   };
 
   /**
-   * Take an edge delivery node out of active service for maintenance or decommissioning.
+   * Deactivates an edge delivery node, draining active Spin modules and revoking egress permissions.
    */
   export interface Params {
-    readonly capacityGbps: ActionParam.PrimitiveType<'double'>;
+    readonly activeModuleCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +115,15 @@ export namespace deactivateEdgeNode {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly nodeHostname: ActionParam.PrimitiveType<'string'>;
 
-    readonly nodeRegion: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly provisionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly provisionedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly regionCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace deactivateEdgeNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Take an edge delivery node out of active service for maintenance or decommissioning.
+     * Deactivates an edge delivery node, draining active Spin modules and revoking egress permissions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateEdgeNode.Params,
@@ -124,28 +148,31 @@ export namespace deactivateEdgeNode {
 }
 
 /**
- * Take an edge delivery node out of active service for maintenance or decommissioning.
+ * Deactivates an edge delivery node, draining active Spin modules and revoking egress permissions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} capacityGbps
+ * @param {ActionParam.PrimitiveType<"integer">} [activeModuleCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"string">} nodeRegion
- * @param {ActionParam.PrimitiveType<"timestamp">} [provisionedAt]
+ * @param {ActionParam.PrimitiveType<"string">} nodeHostname
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} provisionedAt
+ * @param {ActionParam.PrimitiveType<"string">} regionCode
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deactivateEdgeNode extends ActionDefinition<deactivateEdgeNode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateEdgeNode';
-    description: 'Take an edge delivery node out of active service for maintenance or decommissioning.';
+    description: 'Deactivates an edge delivery node, draining active Spin modules and revoking egress permissions.';
     displayName: 'Deactivate Edge Node';
     modifiedEntities: {
       EdgeDeliveryNode: {

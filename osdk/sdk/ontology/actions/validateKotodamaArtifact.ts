@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateKotodamaArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactPath: {
-      displayName: 'ArtifactPath';
+    artifactDigest: {
+      displayName: 'ArtifactDigest';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,28 +53,40 @@ export namespace validateKotodamaArtifact {
       nullable: false;
       type: 'string';
     };
-    isValid: {
-      displayName: 'IsValid';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastValidatedAt: {
-      displayName: 'LastValidatedAt';
+    isValidated: {
+      displayName: 'IsValidated';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    schemaVersion: {
-      displayName: 'SchemaVersion';
+    kotodamaVersion: {
+      displayName: 'KotodamaVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
+      type: 'timestamp';
+    };
+    validatedAt: {
+      displayName: 'ValidatedAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
     validationDigest: {
@@ -80,10 +98,12 @@ export namespace validateKotodamaArtifact {
   };
 
   /**
-   * Run schema validation against the Kotodama S-form specification and update validity status.
+   * Runs Kotoba S-form validation against the artifact to bind VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.
    */
   export interface Params {
-    readonly artifactPath: ActionParam.PrimitiveType<'string'>;
+    readonly artifactDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,13 +115,17 @@ export namespace validateKotodamaArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValid: ActionParam.PrimitiveType<'boolean'>;
+    readonly isValidated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastValidatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly kotodamaVersion: ActionParam.PrimitiveType<'string'>;
 
-    readonly schemaVersion: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -109,7 +133,7 @@ export namespace validateKotodamaArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run schema validation against the Kotodama S-form specification and update validity status.
+     * Runs Kotoba S-form validation against the artifact to bind VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateKotodamaArtifact.Params,
@@ -124,28 +148,31 @@ export namespace validateKotodamaArtifact {
 }
 
 /**
- * Run schema validation against the Kotodama S-form specification and update validity status.
+ * Runs Kotoba S-form validation against the artifact to bind VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactPath
+ * @param {ActionParam.PrimitiveType<"string">} artifactDigest
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isValid
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastValidatedAt]
- * @param {ActionParam.PrimitiveType<"string">} schemaVersion
+ * @param {ActionParam.PrimitiveType<"boolean">} [isValidated]
+ * @param {ActionParam.PrimitiveType<"string">} kotodamaVersion
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} validatedAt
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateKotodamaArtifact extends ActionDefinition<validateKotodamaArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateKotodamaArtifact';
-    description: 'Run schema validation against the Kotodama S-form specification and update validity status.';
+    description: 'Runs Kotoba S-form validation against the artifact to bind VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.';
     displayName: 'Validate Kotodama Artifact';
     modifiedEntities: {
       KotodamaArtifact: {

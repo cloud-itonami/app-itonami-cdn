@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WasiHostBinding } from './WasiHostBinding.js';
 import type { EdgeDeliveryNode } from './EdgeDeliveryNode.js';
-import type { MigrationPlan } from './MigrationPlan.js';
+import type { WasiHostBinding } from './WasiHostBinding.js';
+import type { KotodamaArtifact } from './KotodamaArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +19,46 @@ import type {
 
 export namespace SpinModule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deployedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDeployed'
-    | 'lastDeployedAt'
     | 'moduleName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'spinVersion'
     | 'updatedAt'
     | 'validationDigest'
-    | 'wasmBinarySizeBytes';
+    | 'wasmDigest';
 
   export interface Links {
-    readonly affectingMigration: $SingleLinkAccessor<MigrationPlan>;
-    readonly hostBindings: WasiHostBinding.ObjectSet;
-    readonly servingNode: $SingleLinkAccessor<EdgeDeliveryNode>;
+    readonly hostingNode: $SingleLinkAccessor<EdgeDeliveryNode>;
+    readonly validatingArtifact: $SingleLinkAccessor<KotodamaArtifact>;
+    readonly wasiBindings: WasiHostBinding.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeployedAt'
+     */
+    readonly deployedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -72,21 +86,21 @@ export namespace SpinModule {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeployed'
-     */
-    readonly isDeployed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastDeployedAt'
-     */
-    readonly lastDeployedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ModuleName'
      */
     readonly moduleName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,9 +122,9 @@ export namespace SpinModule {
     /**
      *   property status: active
      *
-     *   display name: 'WasmBinarySizeBytes'
+     *   display name: 'WasmDigest'
      */
-    readonly wasmBinarySizeBytes: $PropType['integer'] | undefined;
+    readonly wasmDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +155,7 @@ export interface SpinModule extends $ObjectTypeDefinition {
     strictProps: SpinModule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SpinModule';
-    description: 'A Fermyon Spin WebAssembly module deployed to the Itonami CDN edge runtime.';
+    description: 'A Fermyon Spin WebAssembly module deployed to edge nodes for request handling and edge computation.';
     displayName: 'Spin WASM Module';
     icon: {
       type: 'blueprint';
@@ -150,15 +164,15 @@ export interface SpinModule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectingMigration: $ObjectMetadata.Link<MigrationPlan, false>;
-      hostBindings: $ObjectMetadata.Link<WasiHostBinding, true>;
-      servingNode: $ObjectMetadata.Link<EdgeDeliveryNode, false>;
+      hostingNode: $ObjectMetadata.Link<EdgeDeliveryNode, false>;
+      validatingArtifact: $ObjectMetadata.Link<KotodamaArtifact, false>;
+      wasiBindings: $ObjectMetadata.Link<WasiHostBinding, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +181,21 @@ export interface SpinModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeployedAt'
+       */
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +223,21 @@ export interface SpinModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeployed'
-       */
-      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastDeployedAt'
-       */
-      lastDeployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ModuleName'
        */
       moduleName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,9 +259,9 @@ export interface SpinModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WasmBinarySizeBytes'
+       *   display name: 'WasmDigest'
        */
-      wasmBinarySizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      wasmDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SpinModule';
     status: 'ACTIVE';
